@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+<diagram name="CloudFront Delivery">
+<mxGraphModel dx="1000" dy="600" grid="1" gridSize="10">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+
+
+<!-- S3 -->
+<mxCell id="s3" value="Amazon S3" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service_64.svg" vertex="1" parent="1">
+<mxGeometry x="320" y="60" width="70" height="70" as="geometry"/>
+</mxCell>
+
+
+<!-- CloudFront -->
+<mxCell id="cf" value="Amazon CloudFront" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Networking-Content-Delivery/64/Arch_Amazon-CloudFront_64.svg" vertex="1" parent="1">
+<mxGeometry x="320" y="160" width="70" height="70" as="geometry"/>
+</mxCell>
+
+
+<!-- Edge -->
+<mxCell id="edge1" value="Edge Location" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Networking-Content-Delivery/64/Arch_Amazon-CloudFront_64.svg" vertex="1" parent="1">
+<mxGeometry x="120" y="280" width="70" height="70" as="geometry"/>
+</mxCell>
+
+
+<mxCell id="edge2" value="Edge Location" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Networking-Content-Delivery/64/Arch_Amazon-CloudFront_64.svg" vertex="1" parent="1">
+<mxGeometry x="480" y="280" width="70" height="70" as="geometry"/>
+</mxCell>
+
+
+<!-- User -->
+<mxCell id="user" value="Users" style="shape=actor;" vertex="1" parent="1">
+<mxGeometry x="40" y="380" width="60" height="60" as="geometry"/>
+</mxCell>
+
+
+<!-- Connections -->
+<mxCell id="c1" edge="1" parent="1" source="user" target="edge1"/>
+<mxCell id="c2" edge="1" parent="1" source="user" target="edge2"/>
+<mxCell id="c3" edge="1" parent="1" source="edge1" target="cf"/>
+<mxCell id="c4" edge="1" parent="1" source="edge2" target="cf"/>
+<mxCell id="c5" edge="1" parent="1" source="cf" target="s3"/>
+
+
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

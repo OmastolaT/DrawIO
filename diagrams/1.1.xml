@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+<diagram name="Regional High Availability">
+<mxGraphModel dx="1000" dy="600" grid="1" gridSize="10">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+
+
+<!-- Elastic Load Balancing -->
+<mxCell id="elb" value="Elastic Load Balancer" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Compute/64/Arch_Amazon-Elastic-Load-Balancing_64.svg" vertex="1" parent="1">
+<mxGeometry x="280" y="40" width="70" height="70" as="geometry"/>
+</mxCell>
+
+
+<!-- AZ 1 -->
+<mxCell id="az1" value="AZ-A" style="shape=swimlane;horizontal=0;rounded=1;fillColor=#F9FAFB;strokeColor=#D1D5DB;" vertex="1" parent="1">
+<mxGeometry x="60" y="140" width="220" height="200" as="geometry"/>
+</mxCell>
+<mxCell id="ec2a" value="EC2" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Compute/64/Arch_Amazon-EC2_64.svg" vertex="1" parent="az1">
+<mxGeometry x="80" y="60" width="60" height="60" as="geometry"/>
+</mxCell>
+
+
+<!-- AZ 2 -->
+<mxCell id="az2" value="AZ-B" style="shape=swimlane;horizontal=0;rounded=1;fillColor=#F9FAFB;strokeColor=#D1D5DB;" vertex="1" parent="1">
+<mxGeometry x="360" y="140" width="220" height="200" as="geometry"/>
+</mxCell>
+<mxCell id="ec2b" value="EC2" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Compute/64/Arch_Amazon-EC2_64.svg" vertex="1" parent="az2">
+<mxGeometry x="80" y="60" width="60" height="60" as="geometry"/>
+</mxCell>
+
+
+<!-- RDS Multi-AZ -->
+<mxCell id="rds" value="RDS" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Database/64/Arch_Amazon-RDS_64.svg" vertex="1" parent="1">
+<mxGeometry x="280" y="380" width="70" height="70" as="geometry"/>
+</mxCell>
+
+
+<!-- Connections -->
+<mxCell id="c1" edge="1" parent="1" source="elb" target="ec2a"/>
+<mxCell id="c2" edge="1" parent="1" source="elb" target="ec2b"/>
+<mxCell id="c3" edge="1" parent="1" source="ec2a" target="rds"/>
+<mxCell id="c4" edge="1" parent="1" source="ec2b" target="rds"/>
+
+
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

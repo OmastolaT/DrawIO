@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+<diagram name="Web App Multi AZ">
+<mxGraphModel dx="1000" dy="600" grid="1" gridSize="10">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+
+
+<!-- ELB -->
+<mxCell id="elb" value="ELB" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Compute/64/Arch_Amazon-Elastic-Load-Balancing_64.svg" vertex="1" parent="1">
+<mxGeometry x="280" y="40" width="70" height="70" as="geometry"/>
+</mxCell>
+
+
+<!-- AZ A -->
+<mxCell id="ec2a" value="EC2" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Compute/64/Arch_Amazon-EC2_64.svg" vertex="1" parent="1">
+<mxGeometry x="120" y="180" width="60" height="60" as="geometry"/>
+</mxCell>
+
+
+<!-- AZ B -->
+<mxCell id="ec2b" value="EC2" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Compute/64/Arch_Amazon-EC2_64.svg" vertex="1" parent="1">
+<mxGeometry x="460" y="180" width="60" height="60" as="geometry"/>
+</mxCell>
+
+
+<!-- RDS -->
+<mxCell id="rds" value="RDS" style="shape=image;image=https://d1.awsstatic.com/webteam/architecture-icons/Arch_Database/64/Arch_Amazon-RDS_64.svg" vertex="1" parent="1">
+<mxGeometry x="280" y="360" width="70" height="70" as="geometry"/>
+</mxCell>
+
+
+<!-- Connections -->
+<mxCell id="c1" edge="1" parent="1" source="elb" target="ec2a"/>
+<mxCell id="c2" edge="1" parent="1" source="elb" target="ec2b"/>
+<mxCell id="c3" edge="1" parent="1" source="ec2a" target="rds"/>
+<mxCell id="c4" edge="1" parent="1" source="ec2b" target="rds"/>
+
+
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>
